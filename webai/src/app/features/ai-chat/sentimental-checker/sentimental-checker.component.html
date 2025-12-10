@@ -1,0 +1,16 @@
+<h2>Verificador de Sentimento (Client-Side AI)</h2>
+@if (aiService.isLoading) {
+    <div>Carregando modelo de IA...</div>
+}
+    
+    <textarea [(ngModel)]="textInput" rows="4" cols="50" 
+              (input)="onInputChange()"
+              [disabled]="aiService.isLoading || !isLoaded"
+              placeholder="Digite seu texto aqui..."></textarea>
+    
+              @if (result) {
+    <div>
+      <p>Sentimento: <strong>{{ result.label }}</strong></p>
+      <p>Confiança: {{ result.score }}</p>
+    </div>
+}
